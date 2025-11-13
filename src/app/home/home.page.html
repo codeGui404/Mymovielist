@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>🎬 MyMovieList</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (loading) {
+    <ion-spinner></ion-spinner>
+  } @else {
+    <ion-list>
+      @for (movie of movies; track movie.id) {
+        <ion-item (click)="goToDetails(movie.id)" appHighlight>
+          <ion-thumbnail slot="start">
+            <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" />
+          </ion-thumbnail>
+          <ion-label>
+            <h2>{{ movie.title | uppercase }}</h2>
+            <p>⭐ {{ movie.vote_average | rating }}</p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>
